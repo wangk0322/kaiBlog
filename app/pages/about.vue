@@ -24,7 +24,7 @@ useSeoMeta({ title: `关于 | ${SITE_NAME}`, description: '关于 kai、开源�
 .about-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .8fr); gap: 28px; align-items: start; }
 .about-copy, aside { padding: 30px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 aside { display: grid; gap: 18px; }
-aside img { border-radius: 6px; }
+aside img { width: 100%; height: auto; border-radius: 6px; }
 aside a { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-strong); font-weight: 700; }
 @media (max-width: 840px) { .about-layout { grid-template-columns: 1fr; } }
 </style>
