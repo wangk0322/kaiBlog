@@ -1,0 +1,13 @@
+.nuxt
+.output
+node_modules
+.data
+.env
+.env.*
+!.env.example
+coverage
+playwright-report
+test-results
+.superpowers
+.agents
+.pnpm-store

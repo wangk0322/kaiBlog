@@ -1,0 +1,41 @@
+@import './tokens.css';
+@import './prose.css';
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  line-height: 1.7;
+}
+body:has(.dialog-backdrop) { overflow: hidden; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.container { width: min(calc(100% - 36px), var(--container)); margin-inline: auto; }
+.page-shell { min-height: 70vh; padding: 40px 0 72px; }
+.page-heading { margin: 0 0 28px; font-size: clamp(28px, 4vw, 42px); letter-spacing: 0; }
+.section-kicker { color: var(--accent); font-size: 13px; font-weight: 700; text-transform: uppercase; }
+.muted { color: var(--text-muted); }
+.empty-state { padding: 56px 24px; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.icon-button {
+  width: 40px; height: 40px; display: inline-grid; place-items: center;
+  border: 0; border-radius: 50%; background: transparent; cursor: pointer;
+}
+.icon-button:hover { background: rgba(255, 255, 255, 0.14); }
+.surface-button { border: 1px solid var(--border); background: var(--surface); }
+.surface-button:hover { background: var(--surface-muted); }
+.taxonomy-link { color: var(--accent-strong); font-weight: 650; }
+
+@media (max-width: 760px) {
+  .container { width: min(calc(100% - 24px), var(--container)); }
+  .page-shell { padding-top: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
