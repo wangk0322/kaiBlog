@@ -5,6 +5,7 @@ publish = ".output/public"
 [build.environment]
 NODE_VERSION = "22"
 PNPM_VERSION = "8.15.0"
+NUXT_PUBLIC_SITE_URL = "https://kaleidoscopic-horse-8bc21d.netlify.app"
 
 [[headers]]
 for = "/*"
