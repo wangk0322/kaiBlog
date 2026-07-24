@@ -189,7 +189,7 @@ NUXT_PUBLIC_UMAMI_HOST=https://cloud.umami.is
 脚本注入逻辑在：
 
 ```text
-app/plugins/umami.client.ts
+app/app.vue
 ```
 
 ## 开发状态
