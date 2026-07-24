@@ -81,7 +81,7 @@ onBeforeUnmount(clearTypingTimer)
         <span :class="{ 'is-typing': hasStarted }">{{ typedSubtitle }}</span>
       </button>
     </div>
-    <a class="hero-scroll" :href="HERO_SCROLL_TARGET" aria-label="滚动到最新文章">
+    <a class="hero-scroll" :href="HERO_SCROLL_TARGET" aria-label="Scroll to latest posts">
       <Icon name="lucide:chevron-down" aria-hidden="true" />
     </a>
   </section>
@@ -97,6 +97,7 @@ onBeforeUnmount(clearTypingTimer)
   background: #dfe9df;
   color: #fff;
 }
+
 .hero-art {
   position: absolute;
   inset: 0;
@@ -104,13 +105,15 @@ onBeforeUnmount(clearTypingTimer)
   height: 100%;
   object-fit: cover;
   object-position: center 52%;
-  animation: hero-settle 1.2s cubic-bezier(.2,.7,.2,1) both;
+  animation: hero-settle 1.2s cubic-bezier(.2, .7, .2, 1) both;
 }
+
 .hero-overlay {
   position: absolute;
   inset: 0;
   background: rgba(39, 55, 47, .26);
 }
+
 .hero-content {
   position: relative;
   z-index: 1;
@@ -120,6 +123,7 @@ onBeforeUnmount(clearTypingTimer)
   text-align: center;
   text-shadow: 0 2px 18px rgba(25, 36, 30, .4);
 }
+
 .hero-kicker {
   margin: 0 0 18px;
   font-size: 13px;
@@ -127,6 +131,7 @@ onBeforeUnmount(clearTypingTimer)
   letter-spacing: .12em;
   animation: hero-title-in .8s .15s both;
 }
+
 h1 {
   margin: 0;
   font-size: clamp(48px, 6vw, 76px);
@@ -134,6 +139,7 @@ h1 {
   letter-spacing: 0;
   animation: hero-title-in .8s .28s both;
 }
+
 .hero-subtitle {
   width: min(720px, 92vw);
   min-height: 1.7em;
@@ -153,6 +159,7 @@ h1 {
   align-items: center;
   text-align: center;
 }
+
 .hero-subtitle span {
   display: inline-block;
   min-height: 1.5em;
@@ -162,11 +169,13 @@ h1 {
   overflow: hidden;
   animation: hero-caret .8s step-end infinite;
 }
+
 .hero-subtitle:focus-visible {
   outline: 2px solid rgba(255, 255, 255, .84);
   outline-offset: 8px;
   border-radius: 999px;
 }
+
 .hero-scroll {
   position: absolute;
   z-index: 2;
@@ -180,18 +189,42 @@ h1 {
   transform: translateX(-50%);
   animation: hero-float 1.8s ease-in-out infinite;
 }
-.hero-scroll :deep(svg) { width: 28px; height: 28px; }
-@keyframes hero-settle { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: scale(1); } }
-@keyframes hero-title-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
-@keyframes hero-caret { 50% { border-color: transparent; } }
-@keyframes hero-float { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
+
+.hero-scroll :deep(svg) {
+  width: 28px;
+  height: 28px;
+}
+
+@keyframes hero-settle {
+  from { opacity: 0; transform: scale(1.03); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes hero-title-in {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-caret {
+  50% { border-color: transparent; }
+}
+
+@keyframes hero-float {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 8px); }
+}
+
 @media (max-width: 760px) {
   .home-hero { min-height: 680px; }
   h1 { font-size: 46px; }
   .hero-subtitle { font-size: 17px; }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-art, .hero-kicker, h1, .hero-scroll { animation: none; }
+  .hero-art,
+  .hero-kicker,
+  h1,
+  .hero-scroll { animation: none; }
   .hero-subtitle { cursor: default; }
   .hero-subtitle span { border-right: 0; animation: none; }
 }
