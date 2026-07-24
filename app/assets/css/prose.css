@@ -1,5 +1,10 @@
 .prose { color: var(--text); font-size: 17px; }
 .prose > * { max-width: 760px; margin-inline: auto; }
+.prose > * { animation: prose-rise .62s cubic-bezier(.2, .7, .2, 1) both; }
+.prose > :nth-child(1) { animation-delay: .05s; }
+.prose > :nth-child(2) { animation-delay: .1s; }
+.prose > :nth-child(3) { animation-delay: .15s; }
+.prose > :nth-child(n + 4) { animation-delay: .2s; }
 .prose h2, .prose h3 { scroll-margin-top: 96px; letter-spacing: 0; }
 .prose h2 { margin-top: 2.6em; padding-bottom: .4em; border-bottom: 1px solid var(--border); font-size: 28px; }
 .prose h3 { margin-top: 2em; font-size: 22px; }
@@ -12,3 +17,8 @@
 .prose li + li { margin-top: .45em; }
 .prose table { width: 100%; border-collapse: collapse; }
 .prose th, .prose td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+
+@keyframes prose-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
