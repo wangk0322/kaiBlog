@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { getArchiveGroups } from '../utils/blog'
+import { SITE_NAME } from '#shared/constants/site'
 
 const { data: posts } = await usePublishedPosts()
 const groups = computed(() => getArchiveGroups(posts.value || []))
 
-useSeoMeta({ title: '文章归档 | wangk0322 的知识库', description: '按时间浏览全部已发布文章。' })
+useSeoMeta({ title: `文章归档 | ${SITE_NAME}`, description: '按时间浏览全部已发布文章。' })
 </script>
 
 <template>

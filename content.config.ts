@@ -20,7 +20,10 @@ export default defineContentConfig({
     }),
     pages: defineCollection({
       type: 'page',
-      source: 'pages/**/*.md',
+      source: {
+        include: 'pages/**/*.md',
+        prefix: '',
+      },
       schema: z.object({
         title: z.string().min(1),
         description: z.string().min(1),

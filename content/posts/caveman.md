@@ -8,7 +8,7 @@ tags:
   - Agent
   - 效率
   - 开源
-cover: /images/brand/hero.png
+cover: /images/brand/kai-study-hero.webp
 featured: false
 draft: false
 ---

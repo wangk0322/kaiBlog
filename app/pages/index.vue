@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { paginatePosts } from '../utils/blog'
+import { getRevealDelay } from '../utils/motion'
+import { HERO_IMAGE, SITE_DESCRIPTION, SITE_NAME } from '#shared/constants/site'
 
 const route = useRoute()
 const { data: posts, status } = await usePublishedPosts()
@@ -7,11 +9,11 @@ const currentPage = computed(() => Number(route.query.page || 1))
 const pagination = computed(() => paginatePosts(posts.value || [], currentPage.value, 6))
 
 useSeoMeta({
-  title: 'wangk0322 的知识库',
-  description: '发现值得关注的开源项目，记录 AI 工具与工程实践。',
-  ogTitle: 'wangk0322 的知识库',
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  ogTitle: SITE_NAME,
   ogDescription: '不只看 Star，更看它能帮你解决什么问题。',
-  ogImage: '/images/brand/hero.png',
+  ogImage: HERO_IMAGE,
 })
 </script>
 
@@ -29,7 +31,13 @@ useSeoMeta({
         </div>
         <p v-if="status === 'pending'" class="empty-state">正在加载文章…</p>
         <div v-else-if="pagination.items.length" class="article-feed">
-          <ArticleCard v-for="(post, index) in pagination.items" :key="post.path" :post="post" :reverse="index % 2 === 1" />
+          <ArticleCard
+            v-for="(post, index) in pagination.items"
+            :key="post.path"
+            :post="post"
+            :reverse="index % 2 === 1"
+            :style="{ '--reveal-delay': getRevealDelay(index) }"
+          />
         </div>
         <div v-else class="empty-state">
           <h2>暂无文章</h2>

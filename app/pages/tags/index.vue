@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { getTagSummaries } from '../../utils/blog'
+import { SITE_NAME } from '#shared/constants/site'
 
 const { data: posts } = await usePublishedPosts()
 const tags = computed(() => getTagSummaries(posts.value || []))
-useSeoMeta({ title: '文章标签 | wangk0322 的知识库', description: '通过标签快速定位具体技术和使用场景。' })
+useSeoMeta({ title: `文章标签 | ${SITE_NAME}`, description: '通过标签快速定位具体技术和使用场景。' })
 </script>
 
 <template>

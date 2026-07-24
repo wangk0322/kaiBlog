@@ -1,3 +1,4 @@
+import { queryCollection } from '@nuxt/content/server'
 import type { BlogPost } from '../../../app/types/blog'
 
 export default defineEventHandler(async (event) => {

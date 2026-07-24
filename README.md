@@ -1,4 +1,4 @@
-# wangk0322 的知识库
+# kai的知识库
 
 基于 Nuxt 4 和 Nuxt Content 3 的全量静态个人博客，部署目标为 Netlify。
 

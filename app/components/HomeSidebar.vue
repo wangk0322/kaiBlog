@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { BlogPost } from '../types/blog'
 import { formatPostDate, getCategorySummaries, getTagSummaries } from '../utils/blog'
+import { SITE_AUTHOR, SITE_GITHUB_URL } from '#shared/constants/site'
 
 const props = defineProps<{ posts: BlogPost[] }>()
 const { track } = useAnalytics()
@@ -10,26 +11,26 @@ const tags = computed(() => getTagSummaries(props.posts).slice(0, 14))
 
 <template>
   <aside class="sidebar" aria-label="博客信息">
-    <section class="profile-panel">
+    <section v-reveal data-reveal class="profile-panel">
       <NuxtImg src="/images/brand/avatar.png" alt="开源好物局标志" width="112" height="112" />
-      <h2>wangk0322</h2>
+      <h2>{{ SITE_AUTHOR }}</h2>
       <p>开源项目观察 · AI 工具 · 工程实践</p>
       <div class="profile-stats">
         <span><strong>{{ posts.length }}</strong>文章</span>
         <span><strong>{{ categories.length }}</strong>分类</span>
         <span><strong>{{ getTagSummaries(posts).length }}</strong>标签</span>
       </div>
-      <a class="follow-link" href="https://github.com/wangk0322" target="_blank" rel="noopener noreferrer" @click="track('social_link_opened', { provider: 'github' })">
+      <a class="follow-link" :href="SITE_GITHUB_URL" target="_blank" rel="noopener noreferrer" @click="track('social_link_opened', { provider: 'github' })">
         <Icon name="lucide:github" aria-hidden="true" /> 访问 GitHub
       </a>
     </section>
 
-    <section class="sidebar-panel announcement">
+    <section v-reveal data-reveal class="sidebar-panel announcement" style="--reveal-delay: 70ms">
       <div class="panel-heading"><Icon name="lucide:megaphone" aria-hidden="true" /> 公告</div>
       <p>不只看 Star，更看它能帮你解决什么问题。</p>
     </section>
 
-    <section class="sidebar-panel">
+    <section v-reveal data-reveal class="sidebar-panel" style="--reveal-delay: 140ms">
       <div class="panel-heading"><Icon name="lucide:clock-3" aria-hidden="true" /> 最新文章</div>
       <ol class="latest-list">
         <li v-for="post in posts.slice(0, 5)" :key="post.path">
@@ -39,14 +40,14 @@ const tags = computed(() => getTagSummaries(props.posts).slice(0, 14))
       </ol>
     </section>
 
-    <section class="sidebar-panel">
+    <section v-reveal data-reveal class="sidebar-panel" style="--reveal-delay: 210ms">
       <div class="panel-heading"><Icon name="lucide:folders" aria-hidden="true" /> 分类</div>
       <NuxtLink v-for="category in categories" :key="category.slug" class="count-row" :to="`/categories/${category.slug}`" @click="track('taxonomy_opened', { type: 'category', slug: category.slug })">
         <span>{{ category.name }}</span><strong>{{ category.count }}</strong>
       </NuxtLink>
     </section>
 
-    <section class="sidebar-panel">
+    <section v-reveal data-reveal class="sidebar-panel" style="--reveal-delay: 280ms">
       <div class="panel-heading"><Icon name="lucide:tags" aria-hidden="true" /> 标签</div>
       <div class="tag-cloud">
         <NuxtLink v-for="tag in tags" :key="tag.slug" :to="`/tags/${tag.slug}`" @click="track('taxonomy_opened', { type: 'tag', slug: tag.slug })">{{ tag.name }}</NuxtLink>
@@ -59,7 +60,8 @@ const tags = computed(() => getTagSummaries(props.posts).slice(0, 14))
 .sidebar { display: flex; flex-direction: column; gap: 18px; }
 .profile-panel, .sidebar-panel { padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 .profile-panel { text-align: center; }
-.profile-panel img { width: 96px; height: 96px; margin: 0 auto; border-radius: 24px; }
+.profile-panel img { width: 96px; height: 96px; margin: 0 auto; border-radius: 50%; transition: transform .9s ease; }
+.profile-panel img:hover { transform: rotate(360deg); }
 .profile-panel h2 { margin: 14px 0 2px; font-size: 22px; }
 .profile-panel p { margin: 0; color: var(--text-muted); font-size: 14px; }
 .profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 20px 0; }

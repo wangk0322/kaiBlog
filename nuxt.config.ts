@@ -1,3 +1,5 @@
+import { SITE_NAME } from './shared/constants/site'
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-07-24',
   devtools: { enabled: false },
@@ -13,6 +15,31 @@ export default defineNuxtConfig({
       sqliteConnector: 'native',
     },
   },
+  icon: {
+    provider: 'none',
+    serverBundle: false,
+    clientBundle: {
+      scan: true,
+      icons: [
+        'lucide:arrow-up-right',
+        'lucide:calendar-days',
+        'lucide:chevron-down',
+        'lucide:clock-3',
+        'lucide:folder',
+        'lucide:folders',
+        'lucide:github',
+        'lucide:home',
+        'lucide:megaphone',
+        'lucide:menu',
+        'lucide:moon',
+        'lucide:rss',
+        'lucide:search',
+        'lucide:sun',
+        'lucide:tags',
+        'lucide:x',
+      ],
+    },
+  },
   runtimeConfig: {
     public: {
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://wangk0322.netlify.app',
@@ -22,7 +49,7 @@ export default defineNuxtConfig({
   },
   site: {
     url: process.env.NUXT_PUBLIC_SITE_URL || 'https://wangk0322.netlify.app',
-    name: 'wangk0322 的知识库',
+    name: SITE_NAME,
   },
   app: {
     head: {

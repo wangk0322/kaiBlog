@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { BlogPost } from '../../types/blog'
+import { SITE_AUTHOR, SITE_GITHUB_URL, SITE_NAME } from '#shared/constants/site'
 
 const route = useRoute()
 const { data: post } = await useAsyncData(`post:${route.path}`, () => queryCollection('posts').path(route.path).first())
@@ -8,6 +9,7 @@ if (!post.value || (post.value as unknown as BlogPost).draft) {
   throw createError({ statusCode: 404, statusMessage: '文章不存在' })
 }
 
+const postContent = computed(() => post.value!)
 const current = computed(() => post.value as unknown as BlogPost)
 const { data: allPosts } = await usePublishedPosts()
 const currentIndex = computed(() => (allPosts.value || []).findIndex(item => item.path === current.value.path))
@@ -18,7 +20,7 @@ const config = useRuntimeConfig()
 const canonical = computed(() => `${config.public.siteUrl}${current.value.path}`)
 
 useSeoMeta({
-  title: () => `${current.value.title} | wangk0322 的知识库`,
+  title: () => `${current.value.title} | ${SITE_NAME}`,
   description: () => current.value.description,
   ogTitle: () => current.value.title,
   ogDescription: () => current.value.description,
@@ -37,7 +39,7 @@ useHead({
       dateModified: current.value.updated || current.value.date,
       image: new URL(current.value.cover, String(config.public.siteUrl)).toString(),
       mainEntityOfPage: canonical.value,
-      author: { '@type': 'Person', name: 'wangk0322', url: 'https://github.com/wangk0322' },
+      author: { '@type': 'Person', name: SITE_AUTHOR, url: SITE_GITHUB_URL },
     }),
   }],
 })
@@ -59,7 +61,7 @@ useHead({
     </header>
     <div class="container article-layout">
       <article class="article-surface">
-        <ContentRenderer :value="post" class="prose" />
+        <ContentRenderer :value="postContent" class="prose" />
         <PostNavigation :previous="previous" :next="next" />
       </article>
       <aside><ArticleToc :links="tocLinks" /></aside>

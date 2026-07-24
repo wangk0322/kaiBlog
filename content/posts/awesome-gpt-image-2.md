@@ -8,7 +8,7 @@ tags:
   - 图像生成
   - Prompt
   - 开源
-cover: /images/brand/hero.png
+cover: /images/brand/kai-study-hero.webp
 featured: true
 draft: false
 ---

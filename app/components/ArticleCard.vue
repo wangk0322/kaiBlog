@@ -7,7 +7,7 @@ const readingMinutes = computed(() => getReadingMinutes(props.post.description))
 </script>
 
 <template>
-  <article class="article-card" :class="{ 'article-card--reverse': reverse }">
+  <article v-reveal data-reveal class="article-card" :class="{ 'article-card--reverse': reverse }">
     <NuxtLink class="article-cover" :to="post.path" :aria-label="`阅读：${post.title}`">
       <NuxtImg :src="post.cover" :alt="post.title" width="520" height="320" loading="lazy" />
     </NuxtLink>
@@ -29,11 +29,12 @@ const readingMinutes = computed(() => getReadingMinutes(props.post.description))
 </template>
 
 <style scoped>
-.article-card { display: grid; grid-template-columns: minmax(220px, 42%) 1fr; min-height: 250px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.article-card { display: grid; grid-template-columns: minmax(220px, 42%) 1fr; min-height: 250px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .3s ease, box-shadow .3s ease; }
+.article-card:hover { transform: translateY(-4px); box-shadow: 0 16px 38px rgba(70,78,65,.13); }
 .article-card--reverse .article-cover { order: 2; }
 .article-cover { min-height: 250px; overflow: hidden; background: var(--navy); }
-.article-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
-.article-cover:hover img { transform: scale(1.025); }
+.article-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.article-cover:hover img { transform: scale(1.04); }
 .article-copy { display: flex; flex-direction: column; justify-content: center; padding: 30px; }
 .article-meta { display: flex; flex-wrap: wrap; gap: 7px; color: var(--text-muted); font-size: 13px; }
 h2 { margin: 12px 0 10px; font-size: clamp(21px, 2.3vw, 29px); line-height: 1.35; letter-spacing: 0; }

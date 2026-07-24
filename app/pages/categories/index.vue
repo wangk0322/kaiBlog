@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { getCategorySummaries } from '../../utils/blog'
+import { SITE_NAME } from '#shared/constants/site'
 
 const { data: posts } = await usePublishedPosts()
 const categories = computed(() => getCategorySummaries(posts.value || []))
-useSeoMeta({ title: '文章分类 | wangk0322 的知识库', description: '按主题浏览技术文章和开源项目观察。' })
+useSeoMeta({ title: `文章分类 | ${SITE_NAME}`, description: '按主题浏览技术文章和开源项目观察。' })
 </script>
 
 <template>
