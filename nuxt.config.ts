@@ -42,13 +42,13 @@ export default defineNuxtConfig({
   },
   runtimeConfig: {
     public: {
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://wangk0322.netlify.app',
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://kai-knowledge.netlify.app',
       umamiWebsiteId: process.env.NUXT_PUBLIC_UMAMI_WEBSITE_ID || '0556a92f-3f1e-4608-982d-5bb17fae8240',
       umamiHost: process.env.NUXT_PUBLIC_UMAMI_HOST || 'https://cloud.umami.is',
     },
   },
   site: {
-    url: process.env.NUXT_PUBLIC_SITE_URL || 'https://wangk0322.netlify.app',
+    url: process.env.NUXT_PUBLIC_SITE_URL || 'https://kai-knowledge.netlify.app',
     name: SITE_NAME,
   },
   app: {

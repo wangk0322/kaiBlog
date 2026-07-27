@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wangk0322.netlify.app/sitemap.xml
+Sitemap: https://kai-knowledge.netlify.app/sitemap.xml
