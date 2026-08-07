@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import type { BlogPost } from '../types/blog'
-import { formatPostDate, getReadingMinutes } from '../utils/blog'
+import { formatPostDate, getPostReadingMinutes } from '../utils/blog'
 
 const props = defineProps<{ post: BlogPost; reverse?: boolean }>()
-const readingMinutes = computed(() => getReadingMinutes(props.post.description))
+const readingMinutes = computed(() => getPostReadingMinutes(props.post))
 
 const warmArticleRoute = () => {
   preloadRouteComponents(props.post.path)
@@ -24,11 +24,11 @@ const warmArticleRoute = () => {
     </NuxtLink>
     <div class="article-copy">
       <div class="article-meta">
-        <time :datetime="post.date">{{ formatPostDate(post.date) }}</time>
+        <span>发布于 <time :datetime="post.date">{{ formatPostDate(post.date) }}</time></span>
         <span>·</span>
         <NuxtLink :to="`/categories/${encodeURIComponent(post.category)}`">{{ post.category }}</NuxtLink>
         <span>·</span>
-        <span>{{ readingMinutes }} 分钟</span>
+        <span>预计阅读 {{ readingMinutes }} 分钟</span>
       </div>
       <h2><NuxtLink :to="post.path" prefetch>{{ post.title }}</NuxtLink></h2>
       <p>{{ post.description }}</p>

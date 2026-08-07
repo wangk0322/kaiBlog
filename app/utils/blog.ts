@@ -87,10 +87,50 @@ export function getReadingMinutes(text: string): number {
   return Math.max(1, Math.ceil(chineseCharacters / 400 + latinWords / 220))
 }
 
+function collectBodyText(node: unknown, chunks: string[]): void {
+  if (typeof node === 'string') {
+    chunks.push(node)
+    return
+  }
+  if (!Array.isArray(node)) return
+  // minimark node: [tag, attributes, ...children] - skip attributes, walk children
+  const [tag, attrs, ...children] = node
+  if (typeof tag === 'string' && attrs && typeof attrs === 'object' && !Array.isArray(attrs)) {
+    for (const child of children) collectBodyText(child, chunks)
+  } else {
+    for (const child of node) collectBodyText(child, chunks)
+  }
+}
+
+export function getPostBodyText(post: BlogPost): string {
+  const body = post.body as { type?: string; value?: unknown } | undefined
+  if (body && Array.isArray(body.value)) {
+    const chunks: string[] = []
+    collectBodyText(body.value, chunks)
+    const text = chunks.join(' ').replace(/\s+/g, ' ').trim()
+    if (text) return text
+  }
+  return post.description
+}
+
+export function getPostReadingMinutes(post: BlogPost): number {
+  return getReadingMinutes(getPostBodyText(post))
+}
+
+function parsePostDate(value: string): Date {
+  const dateOnly = value.match(/^(\d{4})-(\d{2})-(\d{2})$/)
+  if (dateOnly) {
+    const [, year, month, day] = dateOnly
+    return new Date(Number(year), Number(month) - 1, Number(day))
+  }
+
+  return new Date(value)
+}
+
 export function formatPostDate(value: string): string {
   return new Intl.DateTimeFormat('zh-CN', {
     year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(new Date(value))
+    month: 'long',
+    day: 'numeric',
+  }).format(parsePostDate(value))
 }

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import {
   getArchiveGroups,
   getCategorySummaries,
+  getPostBodyText,
+  getPostReadingMinutes,
   getPublishedPosts,
   getReadingMinutes,
   getTagSummaries,
@@ -84,5 +86,44 @@ describe('getReadingMinutes', () => {
   it('returns at least one minute and counts Chinese characters', () => {
     expect(getReadingMinutes('')).toBe(1)
     expect(getReadingMinutes('文'.repeat(800))).toBeGreaterThan(1)
+  })
+})
+
+describe('getPostBodyText / getPostReadingMinutes', () => {
+  it('extracts plain text from the minimark body, skipping attributes', () => {
+    const post = makePost({
+      body: {
+        type: 'minimark',
+        value: [
+          ['p', {}, '你好，这是一段正文。'],
+          ['h2', { id: 'heading' }, '标题'],
+          ['ul', {}, ['li', {}, '第一点。'], ['li', {}, '第二点。']],
+          ['p', {}, '还有 ', ['strong', {}, '加粗'], ' 内容，以及 https://example.com 链接。'],
+        ],
+        toc: { links: [] },
+      },
+    })
+    const text = getPostBodyText(post)
+    expect(text).toContain('你好，这是一段正文。')
+    expect(text).toContain('第一点。')
+    expect(text).toContain('https://example.com')
+    expect(text).not.toContain('heading')
+  })
+
+  it('falls back to the description when body text is unavailable', () => {
+    expect(getPostBodyText(makePost({}))).toBe('Description')
+  })
+
+  it('computes reading minutes from the full body, not the short description', () => {
+    const post = makePost({
+      description: 'Short',
+      body: {
+        type: 'minimark',
+        value: [['p', {}, '正'.repeat(800)]],
+        toc: { links: [] },
+      },
+    })
+    expect(getReadingMinutes(post.description)).toBe(1)
+    expect(getPostReadingMinutes(post)).toBe(2)
   })
 })

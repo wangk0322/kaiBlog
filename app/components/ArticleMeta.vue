@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import type { BlogPost } from '../types/blog'
-import { formatPostDate, getReadingMinutes } from '../utils/blog'
+import { formatPostDate, getPostReadingMinutes } from '../utils/blog'
 
 defineProps<{ post: BlogPost }>()
 </script>
 
 <template>
   <div class="article-meta">
-    <span><Icon name="lucide:calendar-days" aria-hidden="true" /><time :datetime="post.date">{{ formatPostDate(post.date) }}</time></span>
+    <span><Icon name="lucide:calendar-days" aria-hidden="true" />发布于 <time :datetime="post.date">{{ formatPostDate(post.date) }}</time></span>
     <NuxtLink :to="`/categories/${encodeURIComponent(post.category)}`"><Icon name="lucide:folder" aria-hidden="true" />{{ post.category }}</NuxtLink>
-    <span><Icon name="lucide:clock-3" aria-hidden="true" />{{ getReadingMinutes(post.description) }} 分钟</span>
+    <span><Icon name="lucide:clock-3" aria-hidden="true" />预计阅读 {{ getPostReadingMinutes(post) }} 分钟</span>
   </div>
 </template>
 
